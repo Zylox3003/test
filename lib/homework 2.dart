@@ -7,6 +7,7 @@ class TicTacToeGame{
   ];
 
   String get currentPlayer {
+    
     int filledCells = 0;
 
     for (var row in board) {
@@ -19,57 +20,58 @@ class TicTacToeGame{
     return filledCells % 2 == 0 ? 'X' : 'O';
   }
 
-}
+  String? checkwinner(int row, int cell) {
+    if (turnOrder % 2 == 0) {
+      board[row][cell] = '0';
+      if (turnOrder >= 4) {
+        if (board[0][0] == '0' && board[0][1] == '0' && board[0][2] == '0' ||
+            board[1][0] == '0' && board[1][1] == '0' && board[1][2] == '0' ||
+            board[2][0] == '0' && board[2][1] == '0' && board[2][2] == '0' ||
+            board[0][0] == '0' && board[1][0] == '0' && board[2][0] == '0' ||
+            board[0][1] == '0' && board[1][1] == '0' && board[2][1] == '0' ||
+            board[0][2] == '0' && board[1][2] == '0' && board[2][2] == '0' ||
+            board[0][0] == '0' && board[1][1] == '0' && board[2][2] == '0' ||
+            board[0][2] == '0' && board[1][1] == '0' && board[2][0] == '0') {
+          verifwin = 1;
+          return 'Нолики выйграли';
+        }
+      }
+    }
+    else {
+      board[row][cell] = 'X';
+      if (turnOrder >= 4) {
+        if (board[0][0] == 'X' && board[0][1] == 'X' && board[0][2] == 'X' ||
+            board[1][0] == 'X' && board[1][1] == 'X' && board[1][2] == 'X' ||
+            board[2][0] == 'X' && board[2][1] == 'X' && board[2][2] == 'X' ||
+            board[0][0] == 'X' && board[1][0] == 'X' && board[2][0] == 'X' ||
+            board[0][1] == 'X' && board[1][1] == 'X' && board[2][1] == 'X' ||
+            board[0][2] == 'X' && board[1][2] == 'X' && board[2][2] == 'X' ||
+            board[0][0] == 'X' && board[1][1] == 'X' && board[2][2] == 'X' ||
+            board[0][2] == 'X' && board[1][1] == 'X' && board[2][0] == 'X') {
+          verifwin = 1;
+          return 'Крестики выйграли';
+        }
+      }
+    }
+    if (turnOrder == 8){
+      if (verifwin == 0){
+        return 'ничья';
+      }
+    }
+    return null;
 
+  }
+}
+TicTacToeGame start = TicTacToeGame();
 
 int verifwin = 0;
 List<int> click = [0, 0, 0, 0, 0, 0, 0, 0, 0];
-String? checkwinner(int number) {
-  if (turnOrder % 2 == 0) {
-    o[number] = '0';
-    if (turnOrder >= 4) {
-      if (o[0] == '0' && o[1] == '0' && o[2] == '0' ||
-          o[3] == '0' && o[4] == '0' && o[5] == '0' ||
-          o[6] == '0' && o[7] == '0' && o[8] == '0' ||
-          o[0] == '0' && o[3] == '0' && o[6] == '0' ||
-          o[1] == '0' && o[4] == '0' && o[7] == '0' ||
-          o[2] == '0' && o[5] == '0' && o[8] == '0' ||
-          o[0] == '0' && o[4] == '0' && o[8] == '0' ||
-          o[2] == '0' && o[4] == '0' && o[6] == '0') {
-        verifwin = 1;
-        return 'Нолики выйграли';
-      }
-    }
-  }
-  else {
-    x[number] = 'X';
-    if (turnOrder >= 4) {
-      if (x[0] == 'X' && x[1] == 'X' && x[2] == 'X' ||
-          x[3] == 'X' && x[4] == 'X' && x[5] == 'X' ||
-          x[6] == 'X' && x[7] == 'X' && x[8] == 'X' ||
-          x[0] == 'X' && x[3] == 'X' && x[6] == 'X' ||
-          x[1] == 'X' && x[4] == 'X' && x[7] == 'X' ||
-          x[2] == 'X' && x[5] == 'X' && x[8] == 'X' ||
-          x[0] == 'X' && x[4] == 'X' && x[8] == 'X' ||
-          x[2] == 'X' && x[4] == 'X' && x[6] == 'X') {
-        verifwin = 1;
-        return 'Крестики выйграли';
-      }
-    }
-  }
-  if (turnOrder == 8){
-    if (verifwin == 0){
-      return 'ничья';
-    }
-  }
-  return null;
 
-}
 
 
 void click1() {
   if (click[0] == 0 && verifwin == 0) {
-  checkwinner(0);
+  start.checkwinner(0,0);
   turnOrder += 1;
   click[0] = 1;
   }
@@ -78,7 +80,7 @@ void click1() {
 
 void click2() {
   if (click[1] == 0 && verifwin == 0) {
-    checkwinner(1);
+    start.checkwinner(0,1);
   turnOrder += 1;
   click[1] = 1;
   }
@@ -87,7 +89,7 @@ void click2() {
 
 void click3() {
   if (click[2] == 0 && verifwin == 0) {
-    checkwinner(2);
+    start.checkwinner(0,2);
   turnOrder += 1;
   click[2] = 1;
   }
@@ -96,7 +98,7 @@ void click3() {
 
 void click4() {
   if (click[3] == 0 && verifwin == 0) {
-    checkwinner(3);
+    start.checkwinner(1,0);
   turnOrder += 1;
   click[3] = 1;
   }
@@ -105,7 +107,7 @@ void click4() {
 
 void click5() {
   if (click[4] == 0 && verifwin == 0) {
-    checkwinner(4);
+    start.checkwinner(1,1);
   turnOrder += 1;
   click[4] = 1;
   }
@@ -114,7 +116,7 @@ void click5() {
 
 void click6() {
   if (click[5] == 0 && verifwin == 0) {
-    checkwinner(5);
+    start.checkwinner(1,2);
   turnOrder += 1;
   click[5] = 1;
   }
@@ -123,7 +125,7 @@ void click6() {
 
 void click7() {
   if (click[6] == 0 && verifwin == 0) {
-    checkwinner(6);
+    start.checkwinner(2,0);
   turnOrder += 1;
   click[6] = 1;
   }
@@ -132,7 +134,7 @@ void click7() {
 
 void click8() {
   if (click[7] == 0 && verifwin == 0) {
-    checkwinner(7);
+    start.checkwinner(2,1);
   turnOrder += 1;
   click[7] = 1;
   }
@@ -141,7 +143,7 @@ void click8() {
 
 void click9() {
   if (click[8] == 0 && verifwin == 0) {
-    checkwinner(8);
+    start.checkwinner(2,2);
   turnOrder += 1;
   click[8] = 1;
   }
