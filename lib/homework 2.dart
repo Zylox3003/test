@@ -5,9 +5,9 @@ class TicTacToeGame{
     ['*', '*', '*'],
     ['*', '*', '*'],
   ];
-
+  bool verifwin = false;
   String get currentPlayer {
-    
+
     int filledCells = 0;
 
     for (var row in board) {
@@ -32,7 +32,7 @@ class TicTacToeGame{
             board[0][2] == '0' && board[1][2] == '0' && board[2][2] == '0' ||
             board[0][0] == '0' && board[1][1] == '0' && board[2][2] == '0' ||
             board[0][2] == '0' && board[1][1] == '0' && board[2][0] == '0') {
-          verifwin = 1;
+          verifwin = true;
           return 'Нолики выйграли';
         }
       }
@@ -48,13 +48,13 @@ class TicTacToeGame{
             board[0][2] == 'X' && board[1][2] == 'X' && board[2][2] == 'X' ||
             board[0][0] == 'X' && board[1][1] == 'X' && board[2][2] == 'X' ||
             board[0][2] == 'X' && board[1][1] == 'X' && board[2][0] == 'X') {
-          verifwin = 1;
+          verifwin = true;
           return 'Крестики выйграли';
         }
       }
     }
     if (turnOrder == 8){
-      if (verifwin == 0){
+      if (verifwin){
         return 'ничья';
       }
     }
@@ -64,7 +64,7 @@ class TicTacToeGame{
 }
 TicTacToeGame start = TicTacToeGame();
 
-int verifwin = 0;
+
 List<int> click = [0, 0, 0, 0, 0, 0, 0, 0, 0];
 
 
@@ -156,3 +156,7 @@ void click9() {
 
 
 
+
+void main(){
+
+}
