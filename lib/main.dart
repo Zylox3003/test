@@ -71,7 +71,39 @@ class GreetingCard extends StatelessWidget {
               SizedBox(height: 100, width: 500,),
               Container(child: Text('описание'),),
               SizedBox(height: 100, width: 500,),
-              ElevatedButton(onPressed: null, child: Text('подробнее')),
+              ElevatedButton(onPressed: (){
+
+              }, child: Text('подробнее')),
+              Icon(
+                Icons.savings,
+              ),
+              Icon(
+                Icons.savings,
+              ),
+              Icon(
+                Icons.savings,
+              ),
+              Icon(
+                Icons.savings,
+              ),
+              Icon(
+                Icons.savings,
+              ),
+              Icon(
+                Icons.savings,
+              ),
+              Icon(
+                Icons.savings,
+              ),
+              Icon(
+                Icons.savings,
+              ),
+              Icon(
+                Icons.savings,
+              ),
+              Icon(
+                Icons.savings,
+              ),
             ],
 
 
