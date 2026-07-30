@@ -37,7 +37,6 @@ class GreetingCard extends StatelessWidget {
             //       ),
             //     ],
             //   )
-
               child: Container(
                   padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: Colors.green),
