@@ -27,6 +27,7 @@ class GreetingCard extends StatelessWidget {
                   Text('John', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold,)),
                     SizedBox(height: 100,),
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.star),
                         Text('рейтинг: 8.2'),
@@ -45,7 +46,6 @@ class GreetingCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(child: Text('ОписаниеОписаниеОписаниеОписаниеОписаниеОписаниеОписаниеОписаниеОписаниеОписаниеОписаниеОписаниеОписаниеОписаниеОписаниеОписание',),)
-
                       ],
                     ),
                     SizedBox(height: 70,),
